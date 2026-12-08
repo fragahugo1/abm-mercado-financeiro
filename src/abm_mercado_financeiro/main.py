@@ -12,9 +12,9 @@ from .simulation import ConfiguracaoSimulacao, SimulacaoMercadoArtificial
 # ===== Configurações Gerais - Constantes Flexíveis =====
 
 # ===== Simulação =====
-QUANTIDADE_TICKS = 1000  # quantos ticks (rodadas de negociação) a simulação executa
+QUANTIDADE_TICKS = 250  # quantos ticks (rodadas de negociação) a simulação executa
 SEMENTE_POPULACAO = 30  # reproduz o sorteio dos agentes (saldo, ações, parâmetros)
-SEMENTE_SIMULACAO = 30  # reproduz os sorteios durante os ticks (decisões e ordem das ordens)
+SEMENTE_SIMULACAO = 50  # reproduz os sorteios durante os ticks (decisões e ordem das ordens)
 
 # ===== Saída =====
 MOSTRAR_GRAFICO = True  # abre o gráfico de preços ao final
@@ -27,7 +27,7 @@ TICK_SIZE = Decimal("0.01")  # menor variação de preço permitida
 PRECO_INICIAL = Decimal("100")  # preço antes do primeiro tick; múltiplo do TICK_SIZE
 
 # ===== População =====
-QUANTIDADE_AGENTES = 150  # número total de agentes
+QUANTIDADE_AGENTES = 120  # número total de agentes
 SALDO_MINIMO = 8000  # caixa inicial mínimo sorteado por agente
 SALDO_MAXIMO = 12000  # caixa inicial máximo sorteado por agente
 ACOES_MINIMAS = 5  # ações iniciais mínimas sorteadas por agente
@@ -36,8 +36,8 @@ ACOES_MAXIMAS = 20  # ações iniciais máximas sorteadas por agente
 # ===== Ordens (todos os agentes) =====
 AJUSTE_PRECO_LIMITE = Decimal("0.01")  # compra oferta preço atual + ajuste; venda, preço atual - ajuste
 QUANTIDADE_MAXIMA_ORDEM = 5  # teto de ações por ordem; limita quanto o preço mexe por tick
-VALIDADE_ORDEM_TICKS = 50  # inclui o tick de emissão; expira antes de emissão + validade
-RESTRINGIR_RECURSOS = True  # False permite caixa negativo e venda a descoberto (experimento)
+VALIDADE_ORDEM_TICKS = 1  # inclui o tick de emissão; expira antes de emissão + validade
+RESTRINGIR_RECURSOS = False  # False permite caixa negativo e venda a descoberto (experimento)
 MECANISMO_PRECO = "ponto_medio"  # ultimo_negocio, ponto_medio ou lote_aquecimento
 TICKS_AQUECIMENTO = 20
 DESVIO_PRECO_AQUECIMENTO = Decimal("0.01")
@@ -45,22 +45,22 @@ TAMANHO_LOTE_ABERTURA = 40
 
 # ===== Fundamentalistas =====
 FRACAO_AJUSTE_FUNDAMENTALISTA = Decimal("0.10")  # fração da diferença até o valor fundamental incorporada na oferta
-VALOR_FUNDAMENTAL_MINIMO = Decimal("90")  # menor preço "justo" sorteado
-VALOR_FUNDAMENTAL_MAXIMO = Decimal("110")  # maior preço "justo" sorteado
-TOLERANCIA_FUNDAMENTALISTA = Decimal("1.25")  # só negocia se |valor justo - preço| for pelo menos isso
+VALOR_FUNDAMENTAL_MINIMO = Decimal("94")  # menor preço "justo" sorteado
+VALOR_FUNDAMENTAL_MAXIMO = Decimal("114")  # maior preço "justo" sorteado
+TOLERANCIA_FUNDAMENTALISTA = Decimal("20")  # só negocia se |valor justo - preço| for pelo menos isso
 PASSO_QUANTIDADE_FUNDAMENTALISTA = Decimal("48.8")  # a cada esse valor de diferença, +1 ação na ordem
 
 # ===== Chartistas =====
 LIMITE_RELATIVO_AJUSTE_CHARTISTA = Decimal("0.05")  # ajuste de preço limitado a 5% do preço atual
-JANELA_MINIMA = 10  # menor número de ticks passados usados para medir a tendência (mínimo 2)
-JANELA_MAXIMA = 30  # maior número de ticks passados usados para medir a tendência
+JANELA_MINIMA = 5  # menor número de ticks passados usados para medir a tendência (mínimo 2)
+JANELA_MAXIMA = 20  # maior número de ticks passados usados para medir a tendência
 SENSIBILIDADES = (Decimal("0.50"), Decimal("1.00"), Decimal("1.50"))  # opções: quanto a tendência aumenta a quantidade
 PROBABILIDADES_INICIAIS = (Decimal("0.50"), Decimal("0.75"), Decimal("1.00"))  # opções: chance de agir no 1º tick, sem histórico
 PROBABILIDADES_REVERSAO = (Decimal("0.25"), Decimal("0.50"), Decimal("0.75"))  # opções: chance de agir contra a tendência
 QUANTIDADE_SEM_TENDENCIA = 1  # ações negociadas quando não há tendência (lado sorteado)
 
 # ===== Ruidosos =====
-AMPLITUDE_PRECO_RUIDO = Decimal("0.05")  # preço limite varia até 5% do preço atual
+AMPLITUDE_PRECO_RUIDO = Decimal("0.10")  # preço limite varia até 10% do preço atual
 QUANTIDADE_ORDEM_RUIDO = 2
 
 def criar_agentes(
